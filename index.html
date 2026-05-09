@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thoughtful Surprise – Resin Frames & Keychains</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor"      id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- ═══════════════════════════════════════
+     SPLASH SCREEN
+════════════════════════════════════════ -->
+<div id="splash">
+  <div class="splash-shapes">
+    <div class="sp-shape" style="font-size:2.5rem">🔵</div>
+    <div class="sp-shape" style="font-size:2.5rem">💗</div>
+    <div class="sp-shape" style="font-size:2.5rem">🔑</div>
+    <div class="sp-shape" style="font-size:2.5rem">🌿</div>
+  </div>
+  <div class="splash-logo">Thoughtful<br><em>Surprise</em></div>
+  <div class="splash-tagline">Handcrafted Resin Art &amp; Keychains</div>
+  <button class="start-btn" onclick="startSite()">✦ Enter the Shop ✦</button>
+</div>
+
+<!-- ═══════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════ -->
+<nav>
+  <div class="nav-left">
+    <div class="nav-logo-wrap">
+      <div class="logo-icon">🎁</div>
+      <div class="logo-text">Thoughtful<br><span>Surprise</span></div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#products">Shop</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Order</a></li>
+  </ul>
+  <button class="nav-cart-btn" onclick="toggleCart()">
+    🛍 Cart (<span id="cart-count">0</span>)
+  </button>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     HERO
+════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-tag">✦ Handmade with love &amp; resin</div>
+    <h1 class="hero-title">
+      Every piece is a<br>
+      <span class="line2">Thoughtful Surprise</span>
+    </h1>
+    <p class="hero-desc">
+      Unique resin frames in circle, heart, agate &amp; alphabet shapes — plus gorgeous
+      keychains in every form you love. Each one handcrafted, one of a kind.
+    </p>
+    <div class="hero-btns">
+      <button class="btn-main"
+        onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+        Shop Now →
+      </button>
+      <button class="btn-ghost"
+        onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+        Place Custom Order
+      </button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="shape-orbit">
+      <div class="center-glow">🎁</div>
+      <div class="orbit-item o1">🔵</div>
+      <div class="orbit-item o2">💗</div>
+      <div class="orbit-item o3">🔤</div>
+      <div class="orbit-item o4">🌿</div>
+      <div class="orbit-item o5">🔑</div>
+      <div class="orbit-item o6">⬛</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     MARQUEE
+════════════════════════════════════════ -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item"><span class="marquee-dot">✦</span> Circle Frames</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span> Heart Frames</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span> Agate Frames</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span> Alphabet Letters</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span> Keychains</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span> Rectangle Keychains</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span> Square Keychains</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span> Custom Orders</span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item"><span class="marquee-dot">✦</span> Circle Frames</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span> Heart Frames</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span> Agate Frames</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span> Alphabet Letters</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span> Keychains</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span> Rectangle Keychains</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span> Square Keychains</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span> Custom Orders</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PRODUCTS / SHOP
+════════════════════════════════════════ -->
+<section id="products">
+  <div class="section-eyebrow">✦ Our Collection</div>
+  <h2 class="section-title">Shop by Category</h2>
+  <p class="section-sub">Every item is handpoured and finished with care. No two pieces are the same.</p>
+  <div class="tabs">
+    <button class="tab active" onclick="filterTab('all', this)">All Items</button>
+    <button class="tab"        onclick="filterTab('frame', this)">Frames</button>
+    <button class="tab"        onclick="filterTab('keychain', this)">Keychains</button>
+  </div>
+  <div class="products-grid" id="products-grid"></div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SHAPE GALLERY
+════════════════════════════════════════ -->
+<section id="gallery">
+  <div class="gallery-inner">
+    <div class="section-eyebrow reveal">✦ Shape Gallery</div>
+    <h2 class="section-title reveal">All Shapes &amp; Styles</h2>
+    <p class="section-sub reveal">
+      Frames come in 4 shapes. Keychains come in 6 — including exclusive rectangle &amp; square.
+    </p>
+    <div class="gallery-grid">
+
+      <div class="gallery-card reveal">
+        <div class="gallery-shape shape-circle"
+             style="border-radius:50%;background:rgba(255,77,141,0.2);border:1.5px solid rgba(255,77,141,0.3)">🔵</div>
+        <div class="gallery-name">Circle</div>
+        <div style="font-size:0.8rem;color:#ffffff66">Frames &amp; Keychains</div>
+        <div class="gallery-price">₹319</div>
+      </div>
+
+      <div class="gallery-card reveal">
+        <div style="font-size:3.5rem;line-height:1;width:90px;height:90px;display:flex;align-items:center;justify-content:center">💗</div>
+        <div class="gallery-name">Heart</div>
+        <div style="font-size:0.8rem;color:#ffffff66">Frames &amp; Keychains</div>
+        <div class="gallery-price">₹320 – ₹340</div>
+      </div>
+
+      <div class="gallery-card reveal">
+        <div class="gallery-shape shape-rect"
+             style="background:linear-gradient(135deg,rgba(76,201,240,0.3),rgba(6,214,160,0.3));border:1.5px solid rgba(76,201,240,0.3);width:100px;height:70px">🌿</div>
+        <div class="gallery-name">Agate</div>
+        <div style="font-size:0.8rem;color:#ffffff66">Frames &amp; Keychains</div>
+        <div class="gallery-price">₹419</div>
+      </div>
+
+      <div class="gallery-card reveal">
+        <div class="gallery-shape shape-letter"
+             style="width:90px;height:90px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:#fff;background:linear-gradient(135deg,rgba(255,77,141,0.4),rgba(255,209,102,0.4))">A</div>
+        <div class="gallery-name">Alphabets</div>
+        <div style="font-size:0.8rem;color:#ffffff66">Stand &amp; Keychain</div>
+        <div class="gallery-price">₹69 – ₹299</div>
+      </div>
+
+      <div class="gallery-card reveal">
+        <div class="gallery-shape shape-rect"
+             style="background:rgba(123,94,167,0.25);border:1.5px solid rgba(123,94,167,0.4);border-radius:10px;width:120px;height:75px">▬</div>
+        <div class="gallery-name">Rectangle</div>
+        <div style="font-size:0.8rem;color:#ffffff66">Keychains only</div>
+        <div class="gallery-price">₹319</div>
+      </div>
+
+      <div class="gallery-card reveal">
+        <div class="gallery-shape shape-square"
+             style="background:rgba(255,209,102,0.2);border:1.5px solid rgba(255,209,102,0.4);border-radius:10px;width:90px;height:90px">⬛</div>
+        <div class="gallery-name">Square</div>
+        <div style="font-size:0.8rem;color:#ffffff66">Keychains only</div>
+        <div class="gallery-price">₹319</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     PRICING TABLE
+════════════════════════════════════════ -->
+<section id="pricing">
+  <div class="section-eyebrow reveal">✦ Transparent Pricing</div>
+  <h2 class="section-title reveal">Simple &amp; Clear Rates</h2>
+  <p class="section-sub reveal">All prices are for standard sizes. Custom sizes &amp; bulk orders — contact us!</p>
+
+  <div class="price-grid">
+
+    <!-- FRAMES -->
+    <div class="price-table reveal">
+      <div class="price-table-header">
+        <div class="table-icon frames">🖼️</div>
+        <div>
+          <div class="table-title">Resin Frames</div>
+          <div class="table-sub">Circle · Heart · Agate · Alphabets</div>
+        </div>
+      </div>
+      <div class="price-row">
+        <div class="price-shape"><span class="price-shape-icon">🌿</span>Agate Frame</div>
+        <div class="price-amount">₹419</div>
+      </div>
+      <div class="price-row">
+        <div class="price-shape"><span class="price-shape-icon">🔵</span>Circle Frame</div>
+        <div class="price-amount">₹319</div>
+      </div>
+      <div class="price-row">
+        <div class="price-shape"><span class="price-shape-icon">💗</span>Heart Frame</div>
+        <div class="price-amount">₹320</div>
+      </div>
+      <div class="price-row">
+        <div class="price-shape"><span class="price-shape-icon">💝</span>Heart Frame + Stand</div>
+        <div class="price-amount">₹340</div>
+      </div>
+      <div class="price-row">
+        <div class="price-shape"><span class="price-shape-icon">🩷</span>Small Heart Frame</div>
+        <div class="price-amount">₹240</div>
+      </div>
+      <div class="price-row">
+        <div class="price-shape"><span class="price-shape-icon">📖</span>Bookmark</div>
+        <div class="price-amount">₹249</div>
+      </div>
+      <div class="price-row">
+        <div class="price-shape"><span class="price-shape-icon">🔤</span>Alphabetic Stand</div>
+        <div class="price-amount">₹299</div>
+      </div>
+      <div class="price-note">* Prices may vary based on size &amp; customization</div>
+    </div>
+
+    <!-- KEYCHAINS -->
+    <div class="price-table reveal">
+      <div class="price-table-header">
+        <div class="table-icon keys">🔑</div>
+        <div>
+          <div class="table-title">Keychains</div>
+          <div class="table-sub">Circle · Heart · Agate · Alphabets · Rect · Square</div>
+        </div>
+      </div>
+      <div class="price-row">
+        <div class="price-shape"><span class="price-shape-icon">🔡</span>Alphabetic Keychain</div>
+        <div class="price-amount">₹69</div>
+      </div>
+      <div class="price-row">
+        <div class="price-shape"><span class="price-shape-icon">📸</span>Photo Keychain + Pro Logo</div>
+        <div class="price-amount">₹170</div>
+      </div>
+      <div class="price-row">
+        <div class="price-shape"><span class="price-shape-icon">🌿</span>Agate Keychain</div>
+        <div class="price-amount">₹419</div>
+      </div>
+      <div class="price-row">
+        <div class="price-shape"><span class="price-shape-icon">🔵</span>Circle Keychain</div>
+        <div class="price-amount">₹319</div>
+      </div>
+      <div class="price-row">
+        <div class="price-shape"><span class="price-shape-icon">💗</span>Heart Keychain</div>
+        <div class="price-amount">₹320</div>
+      </div>
+      <div class="price-row">
+        <div class="price-shape"><span class="price-shape-icon">▬</span>Rectangle Keychain</div>
+        <div class="price-amount">₹319</div>
+      </div>
+      <div class="price-row">
+        <div class="price-shape"><span class="price-shape-icon">⬛</span>Square Keychain</div>
+        <div class="price-amount">₹319</div>
+      </div>
+      <div class="price-note">* Custom text, photos &amp; logos available on request</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     QUALITY SECTION (3 subtitles)
+════════════════════════════════════════ -->
+<section id="qualities">
+  <div class="qualities-inner">
+    <div style="text-align:center">
+      <div class="section-eyebrow reveal">✦ Why Choose Us</div>
+      <h2 class="section-title reveal">Crafted with Heart,<br>Built to Last</h2>
+    </div>
+    <div class="qualities-grid">
+
+      <div class="quality-card reveal">
+        <div class="quality-icon qi1">💎</div>
+        <div class="quality-title">Premium Quality Resin</div>
+        <p class="quality-text">
+          We use only high-grade, crystal-clear resin that resists yellowing and stays beautiful
+          for years. Every pour is measured precisely for a flawless finish you can feel.
+        </p>
+      </div>
+
+      <div class="quality-card reveal">
+        <div class="quality-icon qi2">🎨</div>
+        <div class="quality-title">Truly Handmade</div>
+        <p class="quality-text">
+          Each piece is handcrafted by us from scratch — no moulds reused carelessly,
+          no shortcuts taken. The imperfection in each piece is proof of its uniqueness.
+        </p>
+      </div>
+
+      <div class="quality-card reveal">
+        <div class="quality-icon qi3">💝</div>
+        <div class="quality-title">Made for Gifting</div>
+        <p class="quality-text">
+          Our pieces are perfect for birthdays, anniversaries, baby showers &amp; more.
+          We do custom names, photos &amp; themes — making every gift a truly thoughtful surprise.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     CUSTOM ORDERS BANNER
+════════════════════════════════════════ -->
+<section id="custom-banner">
+  <div class="custom-inner">
+    <div class="custom-eyebrow">✦ Customized Just for You</div>
+    <h2 class="custom-title">Your Idea. Our Craft.<br><em>Your Perfect Piece.</em></h2>
+    <p class="custom-desc">
+      Customized keychains and frames are available based on <strong>your own thoughts and ideas</strong>.
+      Whether it's a photo, a name, a colour palette, a theme or a feeling — bring it to us and
+      we will give you the best outcome from your imagination. Every piece we make is made with
+      love, precision, and you in mind.
+    </p>
+    <div class="custom-tiles">
+      <div class="custom-tile">
+        <div class="custom-tile-icon">📸</div>
+        <div class="custom-tile-name">Photo Keychains</div>
+        <div class="custom-tile-sub">With pro logo print</div>
+      </div>
+      <div class="custom-tile">
+        <div class="custom-tile-icon">🎨</div>
+        <div class="custom-tile-name">Theme-based Frames</div>
+        <div class="custom-tile-sub">Your colour, your vibe</div>
+      </div>
+      <div class="custom-tile">
+        <div class="custom-tile-icon">💌</div>
+        <div class="custom-tile-name">Gift Sets</div>
+        <div class="custom-tile-sub">Occasion-specific bundles</div>
+      </div>
+      <div class="custom-tile">
+        <div class="custom-tile-icon">📦</div>
+        <div class="custom-tile-name">Bulk Orders</div>
+        <div class="custom-tile-sub">Events &amp; corporates</div>
+      </div>
+    </div>
+    <button class="custom-cta"
+      onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+      Start Your Custom Order →
+    </button>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     CONTACT / ORDER FORM
+════════════════════════════════════════ -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-eyebrow reveal">✦ Place Your Order</div>
+    <h2 class="section-title reveal">Let's Create Something<br>Just for You</h2>
+    <p class="section-sub reveal">Custom orders welcome! Tell us your idea and we'll bring it to life.</p>
+
+    <form class="contact-form" onsubmit="submitForm(event)">
+
+      <div class="form-row">
+        <div class="fg">
+          <label>Your Name</label>
+          <input type="text" placeholder="e.g. Priya" required>
+        </div>
+        <div class="fg">
+          <label>Phone / WhatsApp</label>
+          <input type="tel" placeholder="+91 98765 43210">
+        </div>
+      </div>
+
+      <div class="fg">
+        <label>Email Address</label>
+        <input type="email" placeholder="you@email.com" required>
+      </div>
+
+      <div class="fg">
+        <label>Product Type</label>
+        <select>
+          <option value="">Choose a product...</option>
+          <optgroup label="🖼️ Frames">
+            <option>Agate Frame — ₹419</option>
+            <option>Circle Frame — ₹319</option>
+            <option>Heart Frame — ₹320</option>
+            <option>Heart Frame with Resin Stand — ₹340</option>
+            <option>Small Heart Frame — ₹240</option>
+            <option>Bookmark — ₹249</option>
+            <option>Alphabetic Stand — ₹299</option>
+          </optgroup>
+          <optgroup label="🔑 Keychains">
+            <option>Alphabetic Keychain — ₹69</option>
+            <option>Photo Keychain with Pro Logo — ₹170</option>
+            <option>Agate Keychain — ₹419</option>
+            <option>Circle Keychain — ₹319</option>
+            <option>Heart Keychain — ₹320</option>
+            <option>Rectangle Keychain — ₹319</option>
+            <option>Square Keychain — ₹319</option>
+          </optgroup>
+          <option>✨ Custom / My Own Idea</option>
+          <option>📦 Bulk / Event Order</option>
+        </select>
+      </div>
+
+      <div class="fg">
+        <label>Tell us about your order</label>
+        <textarea placeholder="Colors you love, photos, names, occasion, quantity... anything!"></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">✦ Send My Order Request ✦</button>
+      <div class="success-msg" id="success-msg">
+        🎉 Thank you! We'll reach out within 24 hours to confirm your order.
+      </div>
+
+    </form>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<footer>
+  <div class="footer-logo">Thoughtful <span>Surprise</span></div>
+  <div class="footer-copy">© 2025 Thoughtful Surprise · Handcrafted with love</div>
+  <div class="footer-hearts">♥ ♥ ♥</div>
+</footer>
+
+<!-- ═══════════════════════════════════════
+     CART SIDEBAR
+════════════════════════════════════════ -->
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-head">
+    <h2>🛍 Your Cart</h2>
+    <button class="cart-x" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cart-body">
+    <div class="cart-empty-msg">
+      Your cart is empty ✨<br>
+      <span style="font-size:0.85rem;color:#bbb">Add something beautiful!</span>
+    </div>
+  </div>
+  <div class="cart-foot">
+    <div class="cart-total-row">
+      <span>Total</span>
+      <span id="cart-total">₹0</span>
+    </div>
+    <button class="checkout-btn"
+      onclick="alert('WhatsApp order flow — add your number here! 🎉')">
+      Checkout via WhatsApp →
+    </button>
+  </div>
+</div>
+
+<!-- Link to external JS -->
+<script src="script.js"></script>
+
+</body>
+</html>
